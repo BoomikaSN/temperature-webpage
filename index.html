@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <h1 class="app-title">Temperature Converter</h1>
+      <p class="app-subtitle">
+        Convert between Celsius (°C), Fahrenheit (°F), and Kelvin (K)
+      </p>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section
+      class="converter-card"
+      aria-labelledby="converter-title"
+    >
+      <h2 id="converter-title" class="converter-title">
+        Convert temperature
+      </h2>
+      <form
+        id="converter-form"
+        class="converter-form"
+        novalidate
+      >
+        <div class="form-group">
+          <label for="temperature-input" class="form-label">
+            Enter temperature
+          </label>
+          <input
+            type="text"
+            id="temperature-input"
+            class="form-input"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="e.g. 26.8"
+          />
+          <p class="input-hint">
+            Numbers only (decimals and negative values are allowed).
+          </p>
+        </div>
+
+        <div class="form-group form-group--inline">
+          <div class="select-group">
+            <label for="from-unit" class="form-label">From</label>
+            <select id="from-unit" class="form-select">
+              <option value="celsius">Celsius (°C)</option>
+              <option value="fahrenheit">Fahrenheit (°F)</option>
+              <option value="kelvin">Kelvin (K)</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="swap-button"
+            aria-label="Swap units"
+            title="Swap units"
+          >
+            ⇄
+          </button>
+
+          <div class="select-group">
+            <label for="to-unit" class="form-label">To</label>
+            <select id="to-unit" class="form-select">
+              <option value="fahrenheit">Fahrenheit (°F)</option>
+              <option value="celsius">Celsius (°C)</option>
+              <option value="kelvin">Kelvin (K)</option>
+            </select>
+          </div>
+        </div>
+        <p
+          id="error-message"
+          class="error-message"
+          role="alert"
+          aria-live="assertive"
+        ></p>
+        <button
+          type="submit"
+          id="convert-btn"
+          class="primary-btn"
+        >
+          Convert
+        </button>
+      </form>
+      <div
+        id="result-panel"
+        class="result-panel"
+        aria-live="polite"
+      >
+        <span class="result-label">Result</span>
+        <p id="result-value" class="result-value">Enter a value to see the result.</p>
+        <p id="result-detail" class="result-detail"></p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
